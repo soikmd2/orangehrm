@@ -137,9 +137,7 @@ class TimesheetService
                 $timesheetRows[$timesheetRowKey]->incrementTotal($timesheetItem->getDuration());
 
                 $date = $this->getDateTimeHelper()->formatDateTimeToYmd($timesheetItem->getDate());
-                if ($timesheetColumns[$date] instanceof TimesheetColumn) {
-                    $timesheetColumns[$date]->incrementTotal($timesheetItem->getDuration());
-                }
+                $timesheetColumns[$date]->incrementTotal($timesheetItem->getDuration());
             }
             $timesheetRows[$timesheetRowKey]->assignTimesheetItem($timesheetItem);
         }

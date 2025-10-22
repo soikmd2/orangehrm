@@ -161,7 +161,7 @@ class PasswordStrengthService
         if ($minLength < 0) {
             $minLength = 0;
         }
-        return $this->getTextHelper()->strLength($password) < $minLength;
+        return $this->getTextHelper()->strLength($password) <= $minLength;
     }
 
     /**
@@ -388,7 +388,7 @@ class PasswordStrengthService
         $currentTime = $this->getDateTimeHelper()->getNow();
 
         $timeDiff = $this->getDateTimeHelper()->dateDiffInHours($currentTime, $resetRequestTime);
-        return $timeDiff > 1;
+        return $timeDiff >= 1;
     }
 
     /**

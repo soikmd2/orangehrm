@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  orangehrm:
+    build: .
+    ports:
+      - "8080:80"
+    environment:
+      - MYSQL_HOST=mariadb
+      - MYSQL_PORT=3306
+    volumes:
+      - orangehrm-data:/var/www/html
+    depends_on:
+      mariadb:
+        condition: service_healthy
+    restart: unless-stopped
+
+  mariadb:
+    image: mariadb:10.11
+    environment:
+      - MYSQL_ROOT_PASSWORD=orangehrm
+      - MYSQL_DATABASE=orangehrm
+      - MYSQL_USER=orangehrm
+      - MYSQL_PASSWORD=orangehrm
+    volumes:
+      - mariadb-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  orangehrm-data:
+  mariadb-data:

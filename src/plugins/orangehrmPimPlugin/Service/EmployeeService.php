@@ -189,7 +189,7 @@ class EmployeeService
      */
     public function updateEmployeeJobDetails(Employee $employee): void
     {
-        $employee = $this->saveEmployee($employee);
+        $this->saveEmployee($employee);
         $this->getEmployeeEventService()->saveUpdateJobDetailsEvent($employee->getEmpNumber());
     }
 

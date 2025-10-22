@@ -35,7 +35,7 @@ class Email extends AbstractRule
         }
 
         if ((string) $input === "") {
-            return true;
+            return false;
         }
 
         return preg_match(self::EMAIL_REGEX, (string) $input) > 0;
